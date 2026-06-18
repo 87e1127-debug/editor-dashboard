@@ -1,11 +1,4 @@
 <!DOCTYPE html>
-<script type="application/json" id="cowork-artifact-meta">
-{
-  "name": "Weekly Dashboard",
-  "schemaVersion": 1,
-  "description": "IT 출판사 편집자용 주간 편집 대시보드. 담당 도서 현황(진행 단계, 출간일, 일정 상태)과 이번 주 업무 현황을 한눈에. 주간 플래너와 동일한 localStorage 데이터 공유."
-}
-</script>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -24,6 +17,8 @@
   --amber: #b45309; --amber-bg: #fffbf0;
   --gray: #6b7280; --gray-bg: #f3f4f6;
   --accent: #1a1a2e;
+  --plan-col: #6366f1;
+  --team-col: #0891b2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5}
@@ -57,13 +52,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans
 .book-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
 .book-card-main{padding:13px 14px}
 .book-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
-.book-title{font-size:15px;font-weight:700}
-.book-author{font-size:13px;color:var(--muted);margin-top:2px}
+.book-title{font-size:15px;font-weight:700}.book-author{font-size:13px;color:var(--muted);margin-top:2px}
 .icon-btn{background:none;border:1px solid var(--border);border-radius:5px;padding:4px 9px;cursor:pointer;font-size:13px;color:var(--muted)}
 .icon-btn:hover{background:var(--bg);color:var(--text)}
 .stage-label{font-size:13px;color:var(--muted);margin-bottom:5px}
-.stepper{display:flex}
-.step{flex:1;height:5px;background:#e8e9ef}
+.stepper{display:flex}.step{flex:1;height:5px;background:#e8e9ef}
 .step:first-child{border-radius:3px 0 0 3px}.step:last-child{border-radius:0 3px 3px 0}
 .step.done{background:var(--green)}.step.current{background:var(--blue)}.step.post-s{background:var(--purple)}
 .step-labels{display:flex;margin-top:4px}
@@ -78,26 +71,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans
 .book-note{margin-top:8px;padding:7px 9px;background:var(--bg);border-radius:6px;font-size:13px;color:var(--muted);border-left:2px solid var(--border)}
 .empty-books{text-align:center;padding:40px 20px;color:var(--muted);font-size:15px;line-height:1.8;background:var(--surface);border-radius:10px;border:1px dashed var(--border)}
 
-/* ── Quick To-do ── */
+/* ── Book quick todos ── */
 .book-section{border-top:1px solid var(--border);padding:11px 14px}
-.book-section-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:5px}
+.book-section-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;margin-bottom:9px}
 .todo-add{display:flex;gap:7px;margin-bottom:8px}
 .todo-add input{flex:1;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;outline:none;background:var(--bg);font-family:inherit}
 .todo-add input:focus{border-color:var(--accent);background:white}
-.todo-add button{padding:7px 12px;background:var(--accent);color:white;border:none;border-radius:6px;font-size:13px;cursor:pointer;white-space:nowrap}
+.todo-add button{padding:7px 12px;background:var(--accent);color:white;border:none;border-radius:6px;font-size:13px;cursor:pointer}
 .todo-add button:hover{background:#2d3463}
 .todo-list{display:flex;flex-direction:column;gap:5px}
 .todo-item{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:6px;background:var(--bg)}
 .todo-item:hover{background:#eceef2}
-.todo-item.done-item{opacity:.5}
-.todo-item.done-item .todo-text{text-decoration:line-through}
+.todo-item.done-item{opacity:.5}.todo-item.done-item .todo-text{text-decoration:line-through}
 .todo-check{width:17px;height:17px;border:1.5px solid #ccc;border-radius:4px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
-.todo-check:hover{border-color:var(--accent)}
-.todo-check.ck{background:var(--accent);border-color:var(--accent)}
-.todo-check.ck::after{content:'✓';color:white;font-size:10px}
+.todo-check:hover{border-color:var(--accent)}.todo-check.ck{background:var(--accent);border-color:var(--accent)}.todo-check.ck::after{content:'✓';color:white;font-size:10px}
 .todo-text{flex:1;font-size:13px;line-height:1.4}
-.todo-del{color:#ccc;cursor:pointer;font-size:16px;padding:1px 4px;flex-shrink:0;line-height:1}
-.todo-del:hover{color:var(--red)}
+.todo-del{color:#ccc;cursor:pointer;font-size:16px;padding:1px 4px;flex-shrink:0;line-height:1}.todo-del:hover{color:var(--red)}
 .todo-empty{font-size:13px;color:#ccc;padding:4px 2px}
 
 /* ── Per-book insight ── */
@@ -106,8 +95,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans
 .insight-lbl{font-size:12px;font-weight:700;color:var(--amber);letter-spacing:.3px}
 .insight-txt{font-size:13px;color:#78350f;line-height:1.55}
 .insight-ft{display:flex;align-items:center;margin-top:8px;gap:6px}
-.insight-btn{background:none;border:1px solid #fde68a;border-radius:5px;padding:3px 9px;font-size:12px;cursor:pointer;color:var(--amber)}
-.insight-btn:hover{background:#fef3c7}
+.insight-btn{background:none;border:1px solid #fde68a;border-radius:5px;padding:3px 9px;font-size:12px;cursor:pointer;color:var(--amber)}.insight-btn:hover{background:#fef3c7}
 .insight-cnt{font-size:12px;color:#d9a946;margin-left:auto}
 
 /* ── Post-pub ── */
@@ -116,46 +104,64 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans
 .postpub-prog{font-size:13px;color:var(--purple);opacity:.8}
 .postpub-bd{padding:10px 14px;display:flex;flex-direction:column;gap:5px;background:white}
 .postpub-bd.collapsed{display:none}
-.pp-item{display:flex;align-items:center;gap:8px;padding:6px 7px;border-radius:5px}
-.pp-item:hover{background:var(--bg)}
+.pp-item{display:flex;align-items:center;gap:8px;padding:6px 7px;border-radius:5px}.pp-item:hover{background:var(--bg)}
 .pp-check{width:17px;height:17px;border:1.5px solid #c4b5fd;border-radius:3px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
 .pp-check:hover{border-color:var(--purple)}.pp-check.ck{background:var(--purple);border-color:var(--purple)}.pp-check.ck::after{content:'✓';color:white;font-size:10px}
 .pp-text{flex:1;font-size:14px}.pp-text.dn{text-decoration:line-through;color:var(--muted)}
 .pp-del{color:#ddd;cursor:pointer;font-size:15px;padding:1px 3px}.pp-del:hover{color:var(--red)}
-.pp-add{display:flex;gap:6px;padding:4px 0 0}
+.pp-add{display:flex;gap:6px;padding:6px 0 0}
 .pp-add input{flex:1;padding:6px 10px;border:1px solid var(--border);border-radius:5px;font-size:13px;outline:none;background:var(--bg);font-family:inherit}
 .pp-add input:focus{border-color:var(--purple);background:white}
 .pp-add-btn{padding:6px 11px;background:var(--purple);color:white;border:none;border-radius:5px;font-size:13px;cursor:pointer}
 
-/* ── Weekly tab ── */
-.week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.day-col{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
-.day-col-header{padding:10px 12px 8px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.day-col-name{font-size:13px;font-weight:700}.day-col-name.today{color:var(--blue)}
-.day-col-count{font-size:12px;color:var(--muted)}
-.day-col-prog{height:3px;background:#eee}
-.day-col-prog-fill{height:100%;background:var(--green);transition:width .3s}
-.day-tasks{padding:8px;display:flex;flex-direction:column;gap:5px;min-height:80px}
-.day-task-item{display:flex;align-items:flex-start;gap:7px;padding:7px 8px;border-radius:6px;background:var(--bg);font-size:13px;line-height:1.4}
-.day-task-item.done{opacity:.45}.day-task-item.done .dt-text{text-decoration:line-through}
-.dt-check{width:15px;height:15px;border-radius:3px;flex-shrink:0;margin-top:1px;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.dt-check.ck{background:var(--accent);border-color:var(--accent)}.dt-check.ck::after{content:'✓';color:white;font-size:9px}
-.dt-time{font-size:11px;color:var(--blue);font-weight:600;white-space:nowrap;margin-top:2px;background:var(--blue-bg);padding:1px 5px;border-radius:4px;flex-shrink:0}
-.dt-text{flex:1}
-.dt-del{color:#ddd;cursor:pointer;font-size:14px;padding:0 2px;flex-shrink:0;margin-top:1px}.dt-del:hover{color:var(--red)}
-.day-empty{font-size:13px;color:#ccc;text-align:center;padding:16px 8px}
-.day-add{padding:6px 8px 8px;display:flex;flex-direction:column;gap:5px}
-.day-add-row{display:flex;gap:5px}
-.day-add input[type=text]{flex:1;padding:6px 9px;border:1px solid var(--border);border-radius:5px;font-size:13px;outline:none;background:var(--bg);font-family:inherit}
-.day-add input[type=text]:focus{border-color:var(--accent);background:white}
-.day-add input[type=time]{padding:6px 7px;border:1px solid var(--border);border-radius:5px;font-size:12px;outline:none;background:var(--bg);color:var(--text);width:90px;cursor:pointer}
-.day-add input[type=time]:focus{border-color:var(--blue);background:white}
-.day-add-btn{padding:6px 10px;background:var(--accent);color:white;border:none;border-radius:5px;font-size:12px;cursor:pointer;white-space:nowrap}
-.day-add-btn:hover{background:#2d3463}
-.week-summary{display:flex;gap:10px;margin-bottom:12px}
+/* ── Planner: day tabs ── */
+.planner-wrap{padding:14px 16px}
+.week-summary{display:flex;gap:8px;margin-bottom:14px}
 .wscard{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;text-align:center}
 .wsnum{font-size:22px;font-weight:800;color:var(--text)}
 .wslabel{font-size:12px;color:var(--muted);margin-top:2px}
+
+.day-tabs{display:flex;background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.day-tab{flex:1;padding:10px 6px;text-align:center;cursor:pointer;border-right:1px solid var(--border);font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;position:relative}
+.day-tab:last-child{border-right:none}
+.day-tab:hover{background:var(--bg)}
+.day-tab.active{background:var(--accent);color:white}
+.day-tab.today-dt{color:var(--blue)}
+.day-tab.today-dt.active{background:var(--blue);color:white}
+.day-tab-name{font-size:14px;font-weight:700}
+.day-tab-count{font-size:11px;margin-top:2px;opacity:.7}
+
+/* ── Planner: category columns ── */
+.cols-wrap{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.wcol{min-width:190px;flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.wcol-header{padding:10px 12px 8px;border-bottom:1px solid var(--border);border-top:3px solid #ccc}
+.wcol-title{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wcol-sub{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wcol-count-row{display:flex;align-items:center;justify-content:space-between;margin-top:5px}
+.wcol-prog-bar{flex:1;height:3px;background:#eee;border-radius:2px;overflow:hidden;margin-right:8px}
+.wcol-prog-fill{height:100%;border-radius:2px;transition:width .3s}
+.wcol-count{font-size:11px;color:var(--muted);white-space:nowrap}
+
+.wcol-tasks{flex:1;padding:8px;display:flex;flex-direction:column;gap:5px;min-height:100px}
+.wtask{display:flex;align-items:flex-start;gap:7px;padding:7px 8px;border-radius:6px;background:var(--bg);font-size:13px;line-height:1.4}
+.wtask.done{opacity:.45}.wtask.done .wt-text{text-decoration:line-through}
+.wt-check{width:15px;height:15px;border-radius:3px;flex-shrink:0;margin-top:2px;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s}
+.wt-check.ck{background:var(--accent);border-color:var(--accent)}.wt-check.ck::after{content:'✓';color:white;font-size:9px}
+.wt-time{font-size:11px;font-weight:600;white-space:nowrap;margin-top:2px;background:var(--blue-bg);color:var(--blue);padding:1px 5px;border-radius:4px;flex-shrink:0}
+.wt-text{flex:1}
+.wt-del{color:#ddd;cursor:pointer;font-size:14px;padding:0 2px;flex-shrink:0;margin-top:1px}.wt-del:hover{color:var(--red)}
+.wcol-empty{font-size:13px;color:#ccc;text-align:center;padding:16px 8px}
+
+.wcol-add{padding:6px 8px 8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:5px}
+.wcol-add-time{padding:5px 7px;border:1px solid var(--border);border-radius:5px;font-size:12px;outline:none;background:var(--bg);color:var(--text);width:100%;cursor:pointer;font-family:inherit}
+.wcol-add-time:focus{border-color:var(--blue);background:white}
+.wcol-add-row{display:flex;gap:5px}
+.wcol-add-input{flex:1;padding:6px 8px;border:1px solid var(--border);border-radius:5px;font-size:13px;outline:none;background:var(--bg);font-family:inherit}
+.wcol-add-input:focus{border-color:var(--accent);background:white}
+.wcol-add-btn{padding:6px 10px;background:var(--accent);color:white;border:none;border-radius:5px;font-size:12px;cursor:pointer;white-space:nowrap}
+.wcol-add-btn:hover{background:#2d3463}
+
+.no-books-notice{background:white;border:1px dashed var(--border);border-radius:10px;padding:30px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8}
 
 /* ── Modal ── */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:100;align-items:center;justify-content:center}
@@ -168,12 +174,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans
 .form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--accent);background:white}
 .form-row textarea{resize:vertical;min-height:56px}
 .modal-btns{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
-.btn-cancel{padding:8px 15px;background:none;border:1px solid var(--border);border-radius:6px;font-size:14px;cursor:pointer;color:var(--muted)}
-.btn-cancel:hover{background:var(--bg)}
-.btn-save{padding:8px 17px;background:var(--accent);color:white;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer}
-.btn-save:hover{background:#2d3463}
-.btn-delete{padding:8px 15px;background:none;border:1px solid #fca5a5;border-radius:6px;font-size:14px;cursor:pointer;color:var(--red);margin-right:auto}
-.btn-delete:hover{background:var(--red-bg)}
+.btn-cancel{padding:8px 15px;background:none;border:1px solid var(--border);border-radius:6px;font-size:14px;cursor:pointer;color:var(--muted)}.btn-cancel:hover{background:var(--bg)}
+.btn-save{padding:8px 17px;background:var(--accent);color:white;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer}.btn-save:hover{background:#2d3463}
+.btn-delete{padding:8px 15px;background:none;border:1px solid #fca5a5;border-radius:6px;font-size:14px;cursor:pointer;color:var(--red);margin-right:auto}.btn-delete:hover{background:var(--red-bg)}
 </style>
 </head>
 <body>
@@ -189,17 +192,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans
   </div>
 </div>
 
+<!-- ══ 담당 도서 ══ -->
 <div class="section active pad" id="section-books">
   <div class="chips" id="bookChips"></div>
   <button class="add-btn" onclick="openModal()">＋ 도서 추가</button>
   <div class="book-list" id="bookList"></div>
 </div>
 
-<div class="section pad" id="section-week">
-  <div class="week-summary" id="weekSummary"></div>
-  <div class="week-grid" id="weekGrid"></div>
+<!-- ══ 주간 플래너 ══ -->
+<div class="section" id="section-week">
+  <div class="planner-wrap">
+    <div class="week-summary" id="weekSummary"></div>
+    <div class="day-tabs" id="dayTabs"></div>
+    <div class="cols-wrap" id="colsWrap"></div>
+  </div>
 </div>
 
+<!-- ══ 모달 ══ -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <h2 id="modalTitle">도서 추가</h2>
@@ -226,91 +235,80 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans
 
 <script>
 // ── Constants ──────────────────────────────────────────────────
-const STAGES = ['기획','계약','원고 집필 중','원고 수령','편집·교열','교정쇄','디자인','인쇄 의뢰','출간','출간 후 관리'];
-const STAGE_S = ['기획','계약','집필중','수령','편집','교정쇄','디자인','인쇄','출간','출간후'];
-const DAY_KEYS = ['mon','tue','wed','thu','fri'];
-const DAY_LABELS = ['월요일','화요일','수요일','목요일','금요일'];
-const DAY_SHORT = ['월','화','수','목','금'];
-const BOOK_KEY = 'editor-books-v1';
+const STAGES=['기획','계약','원고 집필 중','원고 수령','편집·교열','교정쇄','디자인','인쇄 의뢰','출간','출간 후 관리'];
+const STAGE_S=['기획','계약','집필중','수령','편집','교정쇄','디자인','인쇄','출간','출간후'];
+const DAY_KEYS=['mon','tue','wed','thu','fri'];
+const DAY_LABELS=['월요일','화요일','수요일','목요일','금요일'];
+const DAY_SHORT=['월','화','수','목','금'];
+const BOOK_KEY='editor-books-v1';
+const PLAN_KEY_PREFIX='planner-v2-';
 
-const DEFAULT_PP = [
-  '서점 노출 확인 (교보문고, yes24, 알라딘)',
-  '저자 증정본 발송',
-  '정오표 페이지 생성',
-  'SNS·마케팅 자료 마케팅팀 전달',
-  '전자책 서비스 등록 확인',
-  '독자 문의 채널 안내',
-  '판매량 모니터링',
-  '중쇄 여부 검토 일정 설정',
-];
-
-const INSIGHTS = [
-  '교정쇄 반환 기한을 저자에게 재확인했나요? 일정 변동 시 제작팀 공유도 필요해요.',
-  '코드 예제 실행 테스트 진행하셨나요? 라이브러리 버전 업데이트로 동작이 달라진 경우 많아요.',
-  '색인(index) 작업 일정이 편집 일정에 반영되어 있나요? 흔히 빠지기 쉬운 항목이에요.',
-  '표지 시안 및 내지 디자인 피드백 기한 체크하셨나요?',
-  '번역서라면 번역투 교정은 별도 리뷰 단계로 잡아두셨나요?',
-  '기술 용어 통일 기준표(glossary)가 최신화되어 있나요?',
-  '저자에게 받은 원고 파일 버전 관리 되고 있나요? "final_final" 파일 주의요.',
-  'ISBN/CIP 신청 일정은 제작 일정에 맞게 설정되어 있나요?',
-  '전자책(ePub/PDF) 변환 검수 일정 잡혀 있나요? 코드 블록 깨짐 확인 필수예요.',
-  '독자 레벨(입문/중급/고급)에 맞는 설명 깊이인지 점검해 보셨나요?',
-  '저자 바이오 및 추천사 수급은 완료됐나요?',
-  '인쇄소 교정쇄 일정 및 출력 스펙(블리드, 해상도) 확인하셨나요?',
-  '마케팅팀에 책 소개 문구(blurb)와 키워드 전달 완료됐나요?',
-  'API·라이브러리 버전 정보가 본문에 명시되어 있나요?',
-  '그림·스크린샷 해상도가 인쇄 기준(300dpi 이상) 충족하는지 확인하셨나요?',
-  '이번 주 저자와의 커뮤니케이션 로그 정리해 두셨나요?',
-  '참고문헌·출처 표기가 누락된 곳은 없나요?',
-  'TOC(목차)와 본문 챕터 제목이 일치하는지 마지막으로 대조해 보셨나요?',
-];
+const DEFAULT_PP=['서점 노출 확인 (교보문고, yes24, 알라딘)','저자 증정본 발송','정오표 페이지 생성','SNS·마케팅 자료 마케팅팀 전달','전자책 서비스 등록 확인','독자 문의 채널 안내','판매량 모니터링','중쇄 여부 검토 일정 설정'];
+const INSIGHTS=['교정쇄 반환 기한을 저자에게 재확인했나요? 일정 변동 시 제작팀 공유도 필요해요.','코드 예제 실행 테스트 진행하셨나요? 라이브러리 버전 업데이트로 동작이 달라진 경우 많아요.','색인(index) 작업 일정이 편집 일정에 반영되어 있나요?','표지 시안 및 내지 디자인 피드백 기한 체크하셨나요?','번역서라면 번역투 교정은 별도 리뷰 단계로 잡아두셨나요?','기술 용어 통일 기준표(glossary)가 최신화되어 있나요?','저자에게 받은 원고 파일 버전 관리 되고 있나요? "final_final" 파일 주의요.','ISBN/CIP 신청 일정은 제작 일정에 맞게 설정되어 있나요?','전자책(ePub/PDF) 변환 검수 일정 잡혀 있나요? 코드 블록 깨짐 확인 필수예요.','독자 레벨에 맞는 설명 깊이인지 점검해 보셨나요?','저자 바이오 및 추천사 수급은 완료됐나요?','인쇄소 교정쇄 일정 및 출력 스펙 확인하셨나요?','마케팅팀에 책 소개 문구와 키워드 전달 완료됐나요?','API·라이브러리 버전 정보가 본문에 명시되어 있나요?','그림·스크린샷 해상도가 인쇄 기준(300dpi) 충족하는지 확인하셨나요?','이번 주 저자와의 커뮤니케이션 로그 정리해 두셨나요?','참고문헌·출처 표기가 누락된 곳은 없나요?','TOC와 본문 챕터 제목이 일치하는지 마지막으로 대조해 보셨나요?'];
 
 // ── Helpers ────────────────────────────────────────────────────
-function getWeekKey() {
-  const n=new Date(), d=n.getDay();
-  const m=new Date(n); m.setDate(n.getDate()-d+(d===0?-6:1));
-  return `planner-${m.getFullYear()}-${m.getMonth()+1}-${m.getDate()}`;
-}
-function getWeekLabel() {
-  const n=new Date(), d=n.getDay();
-  const m=new Date(n); m.setDate(n.getDate()-d+(d===0?-6:1));
-  const f=new Date(m); f.setDate(m.getDate()+4);
-  const fmt=dt=>`${dt.getMonth()+1}/${dt.getDate()}`;
-  return `${m.getFullYear()}년 ${fmt(m)} – ${fmt(f)}`;
-}
-function getTodayIdx() { const d=new Date().getDay(); return(d>=1&&d<=5)?d-1:-1; }
-function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function uid() { return Date.now().toString(36)+Math.random().toString(36).slice(2); }
+function getWeekSuffix(){const n=new Date(),d=n.getDay(),m=new Date(n);m.setDate(n.getDate()-d+(d===0?-6:1));return`${m.getFullYear()}-${m.getMonth()+1}-${m.getDate()}`}
+function getWeekLabel(){const n=new Date(),d=n.getDay(),m=new Date(n);m.setDate(n.getDate()-d+(d===0?-6:1));const f=new Date(m);f.setDate(m.getDate()+4);const fmt=dt=>`${dt.getMonth()+1}/${dt.getDate()}`;return`${m.getFullYear()}년 ${fmt(m)} – ${fmt(f)}`}
+function getTodayIdx(){const d=new Date().getDay();return(d>=1&&d<=5)?d-1:-1}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}
 
-// ── Data ──────────────────────────────────────────────────────
-function loadBooks() { try{const r=localStorage.getItem(BOOK_KEY);return r?JSON.parse(r):[]}catch{return[]} }
-function saveBooks(b) { try{localStorage.setItem(BOOK_KEY,JSON.stringify(b))}catch{} }
-function loadTasks() { try{const r=localStorage.getItem(getWeekKey());return r?JSON.parse(r):{tasks:{mon:[],tue:[],wed:[],thu:[],fri:[]}}}catch{return{tasks:{mon:[],tue:[],wed:[],thu:[],fri:[]}}} }
-function saveTasks(d) { try{localStorage.setItem(getWeekKey(),JSON.stringify(d))}catch{} }
+// ── Book data ──────────────────────────────────────────────────
+function loadBooks(){try{const r=localStorage.getItem(BOOK_KEY);return r?JSON.parse(r):[]}catch{return[]}}
+function saveBooks(b){try{localStorage.setItem(BOOK_KEY,JSON.stringify(b))}catch{}}
 
-let books = loadBooks();
-let editingId = null;
+// ── Planner data (new v2 structure) ───────────────────────────
+// Structure: { mon: { 'book-ID': [{text, done, time?}], 'planning': [], 'team': [] }, ... }
+function getPlanKey(){return PLAN_KEY_PREFIX+getWeekSuffix()}
+function loadPlan(){try{const r=localStorage.getItem(getPlanKey());return r?JSON.parse(r):{}}catch{return{}}}
+function savePlan(d){try{localStorage.setItem(getPlanKey(),JSON.stringify(d))}catch{}}
+function getPlanTasks(data,dayKey,catKey){if(!data[dayKey])data[dayKey]={};if(!data[dayKey][catKey])data[dayKey][catKey]=[];return data[dayKey][catKey]}
+
+let books=loadBooks();
+let editingId=null;
+let activePlannerDay=Math.max(0,getTodayIdx()<0?0:getTodayIdx());
+
+// ── Category columns definition ────────────────────────────────
+function getStatusColor(st){return{ok:'#16a34a',warn:'#ca8a04',late:'#dc2626',done:'#2563eb',post:'#7c3aed'}[st]||'#6b7280'}
+function getCols(){
+  const bookCols=books.filter(b=>b.stage<8).map(b=>({
+    key:`book-${b.id}`,
+    title:b.title,
+    sub:STAGES[b.stage],
+    color:getStatusColor(getStatus(b)),
+    type:'book'
+  }));
+  // also include 출간/출간후 books if they have todos for the week
+  const doneCols=books.filter(b=>b.stage>=8).map(b=>({
+    key:`book-${b.id}`,
+    title:b.title,
+    sub:STAGES[b.stage],
+    color:getStatusColor(getStatus(b)),
+    type:'book'
+  }));
+  return[
+    ...bookCols,
+    ...doneCols,
+    {key:'planning',title:'기획',sub:'신규 기획 / 제안',color:'#6366f1',type:'planning'},
+    {key:'team',title:'팀 업무',sub:'회의 / 공통 업무',color:'#0891b2',type:'team'},
+  ];
+}
 
 // ── Book status ────────────────────────────────────────────────
-function getStatus(b) {
-  if(b.stage===9) return 'post';
-  if(b.stage===8) return 'done';
-  if(!b.pubDate) return 'ok';
-  const t=new Date(); t.setHours(0,0,0,0);
-  const p=new Date(b.pubDate);
-  const days=Math.round((p-t)/86400000);
-  if(days<0) return 'late';
+function getStatus(b){
+  if(b.stage===9)return'post';if(b.stage===8)return'done';
+  if(!b.pubDate)return'ok';
+  const t=new Date();t.setHours(0,0,0,0);const p=new Date(b.pubDate);
+  const days=Math.round((p-t)/86400000);if(days<0)return'late';
   const mn=[999,360,180,90,60,35,21,14,0,0];
-  if(days<mn[b.stage]) return 'late';
-  if(days<mn[b.stage]*1.5) return 'warn';
-  return 'ok';
+  if(days<mn[b.stage])return'late';if(days<mn[b.stage]*1.5)return'warn';return'ok';
 }
 const sL=s=>({ok:'정상',warn:'주의',late:'지연',done:'출간',post:'출간 후 관리'})[s];
 const sC=s=>({ok:'s-ok',warn:'s-warn',late:'s-late',done:'s-done',post:'s-post'})[s];
 const sE=s=>({ok:'✅',warn:'⚠️',late:'🔴',done:'📗',post:'📬'})[s];
 
-// ── Book render ────────────────────────────────────────────────
-function renderBooks() {
+// ── Render books ───────────────────────────────────────────────
+function renderBooks(){
   const c={ok:0,warn:0,late:0,done:0,post:0};
   books.forEach(b=>c[getStatus(b)]++);
   document.getElementById('bookChips').innerHTML=`
@@ -322,78 +320,36 @@ function renderBooks() {
     ${c.post?`<div class="chip chip-post">📬 출간 후 ${c.post}</div>`:''}
   `;
   const list=document.getElementById('bookList');
-  if(!books.length) {
-    list.innerHTML=`<div class="empty-books">담당 도서가 없어요.<br><span style="font-size:13px;color:#bbb;">"도서 추가" 버튼으로 진행 중인 책을 등록해 보세요.</span></div>`;
-    return;
-  }
+  if(!books.length){list.innerHTML=`<div class="empty-books">담당 도서가 없어요.<br><span style="font-size:13px;color:#bbb;">"도서 추가" 버튼으로 진행 중인 책을 등록해 보세요.</span></div>`;return}
   const ord={late:0,warn:1,ok:2,post:3,done:4};
   list.innerHTML=[...books].sort((a,b)=>ord[getStatus(a)]-ord[getStatus(b)]).map(book=>{
     const st=getStatus(book);
-    const t=new Date(); t.setHours(0,0,0,0);
+    const t=new Date();t.setHours(0,0,0,0);
     const p=book.pubDate?new Date(book.pubDate):null;
     const days=p?Math.round((p-t)/86400000):null;
     const dT=days===null?'미정':days<0?`${Math.abs(days)}일 초과`:`D-${days}`;
-
-    // stepper
     const bars=STAGES.map((_,i)=>`<div class="step ${i<book.stage?'done':i===book.stage?(book.stage===9?'post-s':'current'):''}"></div>`).join('');
     const lbls=STAGE_S.map((s,i)=>`<div class="step-lbl ${i<book.stage?'done':i===book.stage?(book.stage===9?'post-s':'current'):''}">${s}</div>`).join('');
-
-    // todos
     const todos=book.todos||[];
-    const todoItems=todos.length
-      ? todos.map((td,ti)=>`<div class="todo-item ${td.done?'done-item':''}">
-          <div class="todo-check ${td.done?'ck':''}" onclick="togTodo('${book.id}',${ti})"></div>
-          <div class="todo-text">${esc(td.text)}</div>
-          <div class="todo-del" onclick="delTodo('${book.id}',${ti})">×</div>
-        </div>`).join('')
-      : `<div class="todo-empty">할 일을 추가해 보세요.</div>`;
-
-    // insight
+    const todoItems=todos.length?todos.map((td,ti)=>`<div class="todo-item ${td.done?'done-item':''}">
+      <div class="todo-check ${td.done?'ck':''}" onclick="togTodo('${book.id}',${ti})"></div>
+      <div class="todo-text">${esc(td.text)}</div>
+      <div class="todo-del" onclick="delTodo('${book.id}',${ti})">×</div>
+    </div>`).join(''):`<div class="todo-empty">할 일을 추가해 보세요.</div>`;
     const iIdx=(book.insightIdx||0)%INSIGHTS.length;
-    const insightHtml=`<div class="book-insight">
-      <div class="insight-hd"><span>💡</span><span class="insight-lbl">이건 안 하나요?</span></div>
-      <div class="insight-txt">${INSIGHTS[iIdx]}</div>
-      <div class="insight-ft">
-        <button class="insight-btn" onclick="prevIns('${book.id}')">← 이전</button>
-        <button class="insight-btn" onclick="nextIns('${book.id}')">다음 →</button>
-        <span class="insight-cnt">${iIdx+1} / ${INSIGHTS.length}</span>
-      </div>
-    </div>`;
-
-    // post-pub
     let ppHtml='';
-    if(book.stage>=8) {
-      const ppt=book.postPubTasks||[];
-      const ppD=ppt.filter(t=>t.done).length;
-      ppHtml=`<div class="postpub-hd" onclick="togglePP('${book.id}')">
-        <div class="postpub-hd-l">📬 출간 후 체크리스트</div>
-        <div class="postpub-prog">${ppD}/${ppt.length} 완료</div>
-      </div>
-      <div class="postpub-bd" id="ppb-${book.id}">
-        ${ppt.map((td,ti)=>`<div class="pp-item">
-          <div class="pp-check ${td.done?'ck':''}" onclick="tPP('${book.id}',${ti})"></div>
-          <div class="pp-text ${td.done?'dn':''}">${esc(td.text)}</div>
-          <div class="pp-del" onclick="dPP('${book.id}',${ti})">×</div>
-        </div>`).join('')}
-        <div class="pp-add">
-          <input id="ppi-${book.id}" placeholder="항목 추가..." onkeydown="if(event.key==='Enter')aPP('${book.id}')">
-          <button class="pp-add-btn" onclick="aPP('${book.id}')">추가</button>
-        </div>
-      </div>`;
-    }
-
-    return `<div class="book-card">
+    if(book.stage>=8){const ppt=book.postPubTasks||[],ppD=ppt.filter(t=>t.done).length;
+      ppHtml=`<div class="postpub-hd" onclick="togglePP('${book.id}')"><div class="postpub-hd-l">📬 출간 후 체크리스트</div><div class="postpub-prog">${ppD}/${ppt.length} 완료</div></div>
+      <div class="postpub-bd" id="ppb-${book.id}">${ppt.map((td,ti)=>`<div class="pp-item"><div class="pp-check ${td.done?'ck':''}" onclick="tPP('${book.id}',${ti})"></div><div class="pp-text ${td.done?'dn':''}">${esc(td.text)}</div><div class="pp-del" onclick="dPP('${book.id}',${ti})">×</div></div>`).join('')}
+      <div class="pp-add"><input id="ppi-${book.id}" placeholder="항목 추가..." onkeydown="if(event.key==='Enter')aPP('${book.id}')"><button class="pp-add-btn" onclick="aPP('${book.id}')">추가</button></div></div>`;}
+    return`<div class="book-card">
       <div class="book-card-main">
         <div class="book-card-header">
-          <div>
-            <div class="book-title">${esc(book.title)}</div>
-            ${book.author?`<div class="book-author">${esc(book.author)}</div>`:''}
-          </div>
+          <div><div class="book-title">${esc(book.title)}</div>${book.author?`<div class="book-author">${esc(book.author)}</div>`:''}</div>
           <button class="icon-btn" onclick="openModal('${book.id}')">편집</button>
         </div>
         <div class="stage-label">진행 단계 · <strong style="color:${book.stage===9?'var(--purple)':'var(--blue)'}">${STAGES[book.stage]}</strong></div>
-        <div class="stepper">${bars}</div>
-        <div class="step-labels">${lbls}</div>
+        <div class="stepper">${bars}</div><div class="step-labels">${lbls}</div>
         <div class="book-meta">
           <div class="meta-item">📅 <strong>${book.pubDate?book.pubDate.replace(/-/g,'. '):'미정'}</strong></div>
           ${book.stage<8?`<div class="meta-item">⏰ <strong>${dT}</strong></div>`:''}
@@ -403,182 +359,168 @@ function renderBooks() {
       </div>
       <div class="book-section">
         <div class="book-section-title">📋 할 일 메모</div>
-        <div class="todo-add">
-          <input id="ti-${book.id}" placeholder="이 책 관련 할 일 추가..." onkeydown="if(event.key==='Enter')addTodo('${book.id}')">
-          <button onclick="addTodo('${book.id}')">추가</button>
-        </div>
+        <div class="todo-add"><input id="ti-${book.id}" placeholder="이 책 관련 할 일 추가..." onkeydown="if(event.key==='Enter')addTodo('${book.id}')"><button onclick="addTodo('${book.id}')">추가</button></div>
         <div class="todo-list">${todoItems}</div>
       </div>
-      ${insightHtml}
+      <div class="book-insight">
+        <div class="insight-hd"><span>💡</span><span class="insight-lbl">이건 안 하나요?</span></div>
+        <div class="insight-txt">${INSIGHTS[iIdx]}</div>
+        <div class="insight-ft">
+          <button class="insight-btn" onclick="prevIns('${book.id}')">← 이전</button>
+          <button class="insight-btn" onclick="nextIns('${book.id}')">다음 →</button>
+          <span class="insight-cnt">${iIdx+1} / ${INSIGHTS.length}</span>
+        </div>
+      </div>
       ${ppHtml}
     </div>`;
   }).join('');
 }
 
-// ── Todo functions ─────────────────────────────────────────────
-function addTodo(bookId) {
-  const inp=document.getElementById('ti-'+bookId); if(!inp) return;
-  const text=inp.value.trim(); if(!text) return;
-  const b=books.find(x=>x.id===bookId); if(!b) return;
-  if(!b.todos) b.todos=[];
-  b.todos.push({text, done:false});
-  saveBooks(books); inp.value=''; renderBooks();
-  setTimeout(()=>{const e=document.getElementById('ti-'+bookId);if(e)e.focus()},30);
-}
-function togTodo(bookId, idx) {
-  const b=books.find(x=>x.id===bookId); if(!b||!b.todos) return;
-  b.todos[idx].done=!b.todos[idx].done;
-  saveBooks(books); renderBooks();
-}
-function delTodo(bookId, idx) {
-  const b=books.find(x=>x.id===bookId); if(!b||!b.todos) return;
-  b.todos.splice(idx,1);
-  saveBooks(books); renderBooks();
-}
+// ── Todo ──────────────────────────────────────────────────────
+function addTodo(id){const inp=document.getElementById('ti-'+id);if(!inp)return;const text=inp.value.trim();if(!text)return;const b=books.find(x=>x.id===id);if(!b)return;if(!b.todos)b.todos=[];b.todos.push({text,done:false});saveBooks(books);inp.value='';renderBooks();setTimeout(()=>{const e=document.getElementById('ti-'+id);if(e)e.focus()},30)}
+function togTodo(id,idx){const b=books.find(x=>x.id===id);if(!b||!b.todos)return;b.todos[idx].done=!b.todos[idx].done;saveBooks(books);renderBooks()}
+function delTodo(id,idx){const b=books.find(x=>x.id===id);if(!b||!b.todos)return;b.todos.splice(idx,1);saveBooks(books);renderBooks()}
+function nextIns(id){const b=books.find(x=>x.id===id);if(!b)return;b.insightIdx=((b.insightIdx||0)+1)%INSIGHTS.length;saveBooks(books);renderBooks()}
+function prevIns(id){const b=books.find(x=>x.id===id);if(!b)return;b.insightIdx=((b.insightIdx||0)-1+INSIGHTS.length)%INSIGHTS.length;saveBooks(books);renderBooks()}
+function togglePP(id){const b=document.getElementById('ppb-'+id);if(b)b.classList.toggle('collapsed')}
+function tPP(id,idx){const b=books.find(x=>x.id===id);if(!b)return;b.postPubTasks[idx].done=!b.postPubTasks[idx].done;saveBooks(books);renderBooks()}
+function aPP(id){const inp=document.getElementById('ppi-'+id);if(!inp)return;const t=inp.value.trim();if(!t)return;const b=books.find(x=>x.id===id);if(!b)return;if(!b.postPubTasks)b.postPubTasks=[];b.postPubTasks.push({text:t,done:false});saveBooks(books);inp.value='';renderBooks()}
+function dPP(id,idx){const b=books.find(x=>x.id===id);if(!b)return;b.postPubTasks.splice(idx,1);saveBooks(books);renderBooks()}
 
-// ── Insight per book ───────────────────────────────────────────
-function nextIns(bookId) {
-  const b=books.find(x=>x.id===bookId); if(!b) return;
-  b.insightIdx=((b.insightIdx||0)+1)%INSIGHTS.length;
-  saveBooks(books); renderBooks();
-}
-function prevIns(bookId) {
-  const b=books.find(x=>x.id===bookId); if(!b) return;
-  b.insightIdx=((b.insightIdx||0)-1+INSIGHTS.length)%INSIGHTS.length;
-  saveBooks(books); renderBooks();
-}
+// ── Planner render ─────────────────────────────────────────────
+function renderPlanner(){
+  const data=loadPlan();
+  const cols=getCols();
+  const todayIdx=getTodayIdx();
 
-// ── Post-pub functions ─────────────────────────────────────────
-function togglePP(id) { const b=document.getElementById('ppb-'+id); if(b) b.classList.toggle('collapsed'); }
-function tPP(id,idx) { const b=books.find(x=>x.id===id); if(!b) return; b.postPubTasks[idx].done=!b.postPubTasks[idx].done; saveBooks(books); renderBooks(); }
-function aPP(id) { const inp=document.getElementById('ppi-'+id); if(!inp) return; const t=inp.value.trim(); if(!t) return; const b=books.find(x=>x.id===id); if(!b) return; if(!b.postPubTasks) b.postPubTasks=[]; b.postPubTasks.push({text:t,done:false}); saveBooks(books); inp.value=''; renderBooks(); }
-function dPP(id,idx) { const b=books.find(x=>x.id===id); if(!b) return; b.postPubTasks.splice(idx,1); saveBooks(books); renderBooks(); }
-
-// ── Weekly grid ────────────────────────────────────────────────
-function renderWeek() {
-  const data=loadTasks(), todayIdx=getTodayIdx();
-  let total=0, done=0;
-  DAY_KEYS.forEach(k=>{const t=data.tasks[k]||[];total+=t.length;done+=t.filter(x=>x.done).length});
-  const rem=total-done, pct=total?Math.round(done/total*100):0;
+  // week summary: count all tasks across all days and cols
+  let wTotal=0,wDone=0;
+  DAY_KEYS.forEach(dk=>{cols.forEach(col=>{const t=getPlanTasks(data,dk,col.key);wTotal+=t.length;wDone+=t.filter(x=>x.done).length})});
+  const wRem=wTotal-wDone,wPct=wTotal?Math.round(wDone/wTotal*100):0;
 
   document.getElementById('weekSummary').innerHTML=`
-    <div class="wscard"><div class="wsnum">${total}</div><div class="wslabel">이번 주 전체</div></div>
-    <div class="wscard"><div class="wsnum" style="color:var(--green)">${done}</div><div class="wslabel">완료</div></div>
-    <div class="wscard"><div class="wsnum" style="color:${rem>0?'var(--red)':'var(--green)'}">${rem}</div><div class="wslabel">남은 일</div></div>
-    <div class="wscard"><div class="wsnum" style="color:var(--blue)">${pct}%</div><div class="wslabel">달성률</div></div>
+    <div class="wscard"><div class="wsnum">${wTotal}</div><div class="wslabel">이번 주 전체</div></div>
+    <div class="wscard"><div class="wsnum" style="color:var(--green)">${wDone}</div><div class="wslabel">완료</div></div>
+    <div class="wscard"><div class="wsnum" style="color:${wRem>0?'var(--red)':'var(--green)'}">${wRem}</div><div class="wslabel">남은 일</div></div>
+    <div class="wscard"><div class="wsnum" style="color:var(--blue)">${wPct}%</div><div class="wslabel">달성률</div></div>
   `;
 
-  document.getElementById('weekGrid').innerHTML=DAY_KEYS.map((key,i)=>{
-    const rawTasks=data.tasks[key]||[];
-    // sort: timed tasks first (ascending), then untimed
-    const timed=rawTasks.map((t,oi)=>({...t,_oi:oi})).filter(t=>t.time).sort((a,b)=>a.time.localeCompare(b.time));
-    const untimed=rawTasks.map((t,oi)=>({...t,_oi:oi})).filter(t=>!t.time);
-    const tasks=[...timed,...untimed];
-
-    const d=rawTasks.filter(t=>t.done).length;
-    const pp=rawTasks.length?Math.round(d/rawTasks.length*100):0;
+  // day tabs: count tasks per day across all cols
+  document.getElementById('dayTabs').innerHTML=DAY_KEYS.map((dk,i)=>{
+    let dt=0,dd=0;
+    cols.forEach(col=>{const t=getPlanTasks(data,dk,col.key);dt+=t.length;dd+=t.filter(x=>x.done).length});
     const isToday=i===todayIdx;
+    return`<div class="day-tab ${i===activePlannerDay?'active':''} ${isToday?'today-dt':''}" onclick="switchPlanDay(${i})">
+      <div class="day-tab-name">${DAY_SHORT[i]}</div>
+      <div class="day-tab-count">${dt>0?`${dd}/${dt}`:'-'}</div>
+    </div>`;
+  }).join('');
 
-    const items=tasks.length
-      ? tasks.map(t=>`<div class="day-task-item ${t.done?'done':''}">
-          <div class="dt-check ${t.done?'ck':''}" onclick="toggleWT('${key}',${t._oi})"></div>
-          ${t.time?`<div class="dt-time">${t.time}</div>`:''}
-          <div class="dt-text">${esc(t.text)}</div>
-          <div class="dt-del" onclick="delWT('${key}',${t._oi})">×</div>
-        </div>`).join('')
-      : `<div class="day-empty">비어있어요</div>`;
+  // category columns for active day
+  const activeKey=DAY_KEYS[activePlannerDay];
+  if(!cols.length){
+    document.getElementById('colsWrap').innerHTML=`<div class="no-books-notice">📚 담당 도서를 먼저 추가하면<br>도서별 칸이 자동으로 생성돼요.</div>`;
+    return;
+  }
 
-    return `<div class="day-col">
-      <div class="day-col-header">
-        <div class="day-col-name ${isToday?'today':''}">${DAY_SHORT[i]}${isToday?' ·오늘':''}</div>
-        <div class="day-col-count">${d}/${rawTasks.length}</div>
+  document.getElementById('colsWrap').innerHTML=cols.map((col,ci)=>{
+    const rawTasks=getPlanTasks(data,activeKey,col.key);
+    // time sort
+    const timed=[...rawTasks].map((t,oi)=>({...t,_oi:oi})).filter(t=>t.time).sort((a,b)=>a.time.localeCompare(b.time));
+    const untimed=[...rawTasks].map((t,oi)=>({...t,_oi:oi})).filter(t=>!t.time);
+    const sorted=[...timed,...untimed];
+    const done=rawTasks.filter(t=>t.done).length;
+    const pct=rawTasks.length?Math.round(done/rawTasks.length*100):0;
+
+    const taskHtml=sorted.length?sorted.map(t=>`<div class="wtask ${t.done?'done':''}">
+      <div class="wt-check ${t.done?'ck':''}" onclick="togWT('${activeKey}','${col.key}',${t._oi})"></div>
+      ${t.time?`<div class="wt-time">${t.time}</div>`:''}
+      <div class="wt-text">${esc(t.text)}</div>
+      <div class="wt-del" onclick="delWT('${activeKey}','${col.key}',${t._oi})">×</div>
+    </div>`).join(''):`<div class="wcol-empty">비어있어요</div>`;
+
+    // column header emoji
+    const icon = col.type==='planning'?'📐':col.type==='team'?'👥':'📖';
+
+    return`<div class="wcol">
+      <div class="wcol-header" style="border-top-color:${col.color}">
+        <div class="wcol-title">${icon} ${esc(col.title)}</div>
+        <div class="wcol-sub">${esc(col.sub)}</div>
+        <div class="wcol-count-row">
+          <div class="wcol-prog-bar"><div class="wcol-prog-fill" style="background:${col.color};width:${pct}%"></div></div>
+          <div class="wcol-count">${done}/${rawTasks.length}</div>
+        </div>
       </div>
-      <div class="day-col-prog"><div class="day-col-prog-fill" style="width:${pp}%"></div></div>
-      <div class="day-tasks">${items}</div>
-      <div class="day-add">
-        <div class="day-add-row">
-          <input type="time" id="wt-${i}" title="시간 설정 (선택)">
-          <input type="text" id="wa-${i}" placeholder="할 일 추가..." onkeydown="if(event.key==='Enter')addWT('${key}',${i})">
-          <button class="day-add-btn" onclick="addWT('${key}',${i})">추가</button>
+      <div class="wcol-tasks">${taskHtml}</div>
+      <div class="wcol-add">
+        <input type="time" class="wcol-add-time" id="wtime-${ci}" title="시간 설정 (선택 사항)">
+        <div class="wcol-add-row">
+          <input type="text" class="wcol-add-input" id="winp-${ci}" placeholder="할 일 추가..."
+            onkeydown="if(event.key==='Enter')addWT('${activeKey}','${col.key}',${ci})">
+          <button class="wcol-add-btn" onclick="addWT('${activeKey}','${col.key}',${ci})">추가</button>
         </div>
       </div>
     </div>`;
   }).join('');
 }
 
-function toggleWT(key, idx) {
-  const d=loadTasks(); d.tasks[key][idx].done^=true; saveTasks(d); renderWeek();
+function switchPlanDay(i){activePlannerDay=i;renderPlanner()}
+
+function togWT(dayKey,colKey,idx){
+  const d=loadPlan();const t=getPlanTasks(d,dayKey,colKey);t[idx].done=!t[idx].done;savePlan(d);renderPlanner();
 }
-function delWT(key, idx) {
-  const d=loadTasks(); d.tasks[key].splice(idx,1); saveTasks(d); renderWeek();
+function delWT(dayKey,colKey,idx){
+  const d=loadPlan();const t=getPlanTasks(d,dayKey,colKey);t.splice(idx,1);savePlan(d);renderPlanner();
 }
-function addWT(key, colIdx) {
-  const textEl=document.getElementById(`wa-${colIdx}`);
-  const timeEl=document.getElementById(`wt-${colIdx}`);
-  const text=textEl.value.trim(); if(!text) return;
+function addWT(dayKey,colKey,ci){
+  const textEl=document.getElementById(`winp-${ci}`);
+  const timeEl=document.getElementById(`wtime-${ci}`);
+  const text=textEl.value.trim();if(!text)return;
   const time=timeEl?timeEl.value:'';
-  const d=loadTasks();
-  d.tasks[key].push({text, done:false, ...(time?{time}:{})});
-  saveTasks(d); textEl.value=''; if(timeEl) timeEl.value='';
-  renderWeek();
-  setTimeout(()=>{const e=document.getElementById(`wa-${colIdx}`);if(e)e.focus()},30);
+  const d=loadPlan();
+  const t=getPlanTasks(d,dayKey,colKey);
+  t.push({text,done:false,...(time?{time}:{})});
+  savePlan(d);textEl.value='';if(timeEl)timeEl.value='';
+  renderPlanner();
+  setTimeout(()=>{const e=document.getElementById(`winp-${ci}`);if(e)e.focus()},30);
 }
 
 // ── Modal ──────────────────────────────────────────────────────
-function openModal(id) {
-  editingId=id||null; const isE=!!id;
+function openModal(id){
+  editingId=id||null;const isE=!!id;
   document.getElementById('modalTitle').textContent=isE?'도서 편집':'도서 추가';
   document.getElementById('btnDelete').style.display=isE?'':'none';
-  if(isE) {
-    const b=books.find(x=>x.id===id); if(!b) return;
-    document.getElementById('f-title').value=b.title;
-    document.getElementById('f-author').value=b.author||'';
-    document.getElementById('f-stage').value=b.stage;
-    document.getElementById('f-pubdate').value=b.pubDate||'';
-    document.getElementById('f-note').value=b.note||'';
-  } else {
-    ['f-title','f-author','f-pubdate','f-note'].forEach(id=>document.getElementById(id).value='');
-    document.getElementById('f-stage').value='0';
-  }
-  document.getElementById('modalOverlay').classList.add('open');
-  setTimeout(()=>document.getElementById('f-title').focus(),50);
+  if(isE){const b=books.find(x=>x.id===id);if(!b)return;
+    document.getElementById('f-title').value=b.title;document.getElementById('f-author').value=b.author||'';
+    document.getElementById('f-stage').value=b.stage;document.getElementById('f-pubdate').value=b.pubDate||'';document.getElementById('f-note').value=b.note||'';}
+  else{['f-title','f-author','f-pubdate','f-note'].forEach(i=>document.getElementById(i).value='');document.getElementById('f-stage').value='0'}
+  document.getElementById('modalOverlay').classList.add('open');setTimeout(()=>document.getElementById('f-title').focus(),50);
 }
-function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); editingId=null; }
-function saveBook() {
-  const title=document.getElementById('f-title').value.trim();
-  if(!title) { alert('도서명을 입력해 주세요.'); return; }
-  const ns=parseInt(document.getElementById('f-stage').value);
-  const ex=editingId?books.find(x=>x.id===editingId):null;
-  const book={
-    id:editingId||uid(), title,
-    author:document.getElementById('f-author').value.trim(),
-    stage:ns,
-    pubDate:document.getElementById('f-pubdate').value,
-    note:document.getElementById('f-note').value.trim(),
-    todos: ex?.todos||[],
-    insightIdx: ex?.insightIdx||0,
-    postPubTasks: ex?.postPubTasks||[],
-  };
-  if(ns>=8 && (!book.postPubTasks||!book.postPubTasks.length))
-    book.postPubTasks=DEFAULT_PP.map(t=>({text:t,done:false}));
-  if(editingId) { const idx=books.findIndex(x=>x.id===editingId); if(idx>=0) books[idx]=book; }
-  else books.push(book);
-  saveBooks(books); closeModal(); renderBooks();
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');editingId=null}
+function saveBook(){
+  const title=document.getElementById('f-title').value.trim();if(!title){alert('도서명을 입력해 주세요.');return}
+  const ns=parseInt(document.getElementById('f-stage').value);const ex=editingId?books.find(x=>x.id===editingId):null;
+  const book={id:editingId||uid(),title,author:document.getElementById('f-author').value.trim(),stage:ns,pubDate:document.getElementById('f-pubdate').value,note:document.getElementById('f-note').value.trim(),todos:ex?.todos||[],insightIdx:ex?.insightIdx||0,postPubTasks:ex?.postPubTasks||[]};
+  if(ns>=8&&(!book.postPubTasks||!book.postPubTasks.length))book.postPubTasks=DEFAULT_PP.map(t=>({text:t,done:false}));
+  if(editingId){const idx=books.findIndex(x=>x.id===editingId);if(idx>=0)books[idx]=book}else books.push(book);
+  saveBooks(books);closeModal();renderBooks();
+  // re-render planner if open to reflect new book column
+  if(document.getElementById('section-week').classList.contains('active'))renderPlanner();
 }
-function deleteBook() {
-  if(!confirm('이 도서를 삭제할까요?')) return;
-  books=books.filter(x=>x.id!==editingId);
-  saveBooks(books); closeModal(); renderBooks();
+function deleteBook(){
+  if(!confirm('이 도서를 삭제할까요?'))return;
+  books=books.filter(x=>x.id!==editingId);saveBooks(books);closeModal();renderBooks();
+  if(document.getElementById('section-week').classList.contains('active'))renderPlanner();
 }
 document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal()});
 
 // ── Section switch ─────────────────────────────────────────────
-function showSection(name) {
+function showSection(name){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.htab').forEach(t=>t.classList.remove('active'));
   document.getElementById('section-'+name).classList.add('active');
   document.getElementById('tab-'+name).classList.add('active');
-  if(name==='week') renderWeek();
+  if(name==='week')renderPlanner();
 }
 
 // ── Init ──────────────────────────────────────────────────────
